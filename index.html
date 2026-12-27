@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo de Páginas Web para Negocios Locales</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0f1117;
+      color: #f1f5f9;
+      padding: 40px 18px;
+      line-height: 1.5;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 4vw, 2.35rem); }
+    .sub { color: #94a3b8; margin: 0 0 32px; max-width: 620px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #171c26;
+      border: 1px solid #283142;
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .icon { font-size: 1.9rem; margin-bottom: 8px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0; font-size: 0.88rem; color: #94a3b8; }
+    a.btn {
+      display: inline-block;
+      text-align: center;
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    a.btn:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">Soluciones Web Rápidas</span>
+    <h1>Páginas Web enfocadas en Citas y Ventas por WhatsApp</h1>
+    <p class="sub">Muestras interactivas optimizadas para celular, carga instantánea y conexión directa con WhatsApp y Google Maps.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="icon">🦷</div>
+          <h3>Clínicas y Consultorios</h3>
+          <p>Tratamientos, opiniones de pacientes, horarios y agendador rápido de citas.</p>
+        </div>
+        <a class="btn" href="./dental.html">Ver muestra en vivo →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="icon">💈</div>
+          <h3>Barberías y Estéticas</h3>
+          <p>Menú de cortes y paquetes, estilos tendencia y apartado de turno en segundos.</p>
+        </div>
+        <a class="btn" href="./barberia.html">Ver muestra en vivo →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="icon">🏍️</div>
+          <h3>Talleres de Motos</h3>
+          <p>Cotizador de fallas por modelo, servicios mecánicos y ubicación rápida en mapa.</p>
+        </div>
+        <a class="btn" href="./taller.html?tipo=motos">Ver muestra en vivo →</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="icon">🚗</div>
+          <h3>Talleres Automotrices</h3>
+          <p>Afinación, frenos, diagnóstico, presupuesto por WhatsApp y contacto directo.</p>
+        </div>
+        <a class="btn" href="./taller.html?tipo=autos">Ver muestra en vivo →</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Dental — Agenda tu Cita por WhatsApp</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --teal: #0d9488;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    .topbar {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      padding: 8px 0;
+      text-align: center;
+    }
+    .topbar strong { color: #38bdf8; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .hero {
+      padding: 44px 0 56px;
+      background: radial-gradient(circle at top right, #e0f2fe 0%, #f8fafc 55%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 560px;
+    }
+    .trust-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+    .trust-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .booking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .booking-card h3 { font-size: 1.18rem; margin-bottom: 4px; }
+    .booking-card .sub { font-size: 0.86rem; color: var(--muted); margin-bottom: 16px; }
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .field select, .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .field select:focus, .field input:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    section { padding: 54px 0; }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 34px; }
+    .section-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 8px; }
+    .section-head p { color: var(--muted); font-size: 0.96rem; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .service-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+    }
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+    }
+    .service-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .service-card p { font-size: 0.89rem; color: var(--muted); }
+
+    .reviews-section { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .review-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .stars { color: #f59e0b; font-size: 1rem; margin-bottom: 8px; }
+    .review-card p { font-size: 0.91rem; color: #334155; margin-bottom: 12px; }
+    .reviewer { font-weight: 700; font-size: 0.84rem; color: var(--text); }
+
+    .location-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 768px) {
+      .location-box { grid-template-columns: 1fr; }
+    }
+    .hours-list { list-style: none; margin-top: 12px; }
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 28px 16px 84px;
+      font-size: 0.86rem;
+    }
+
+    .wa-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      background: var(--wa);
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.38);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    🦷 Atención profesional con cita previa y urgencias dentales • <strong>Confirmación rápida por WhatsApp</strong>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-icon">🦷</div>
+        <span data-biz-name>Unidad Médico Dental</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#tratamientos">Tratamientos</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#ubicacion">Horarios y Ubicación</a>
+      </nav>
+      <a href="#" class="btn btn-wa" data-wa-general>Agendar por WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">✨ Odontología integral y trato amable</div>
+          <h1>Cuida tu sonrisa sin filas ni esperas en <span data-biz-name>Unidad Médico Dental</span></h1>
+          <p>Agenda tu valoración, limpieza o tratamiento dental en menos de 1 minuto directo por WhatsApp. Explicación clara, higiene estricta y precios justos.</p>
+
+          <div class="trust-list">
+            <div class="trust-item">⭐ Excelente atención a pacientes</div>
+            <div class="trust-item">🛡️ Material esterilizado</div>
+            <div class="trust-item">📲 Confirmación directa en WhatsApp</div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#" class="btn btn-wa" data-wa-general>📲 Agendar cita ahora</a>
+            <a href="#tratamientos" class="btn btn-outline">Ver tratamientos</a>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <h3>Agenda tu cita en 15 segundos</h3>
+          <p class="sub">Selecciona lo que necesitas y te abrimos el chat listo en WhatsApp:</p>
+
+          <div class="field">
+            <label for="quickService">Motivo de consulta</label>
+            <select id="quickService">
+              <option value="Valoración y diagnóstico general">Valoración y diagnóstico general</option>
+              <option value="Limpieza dental con ultrasonido">Limpieza dental con ultrasonido</option>
+              <option value="Dolor o urgencia dental">Dolor o urgencia dental (Prioritario)</option>
+              <option value="Resinas estéticas / Caries">Resinas estéticas / Caries</option>
+              <option value="Ortodoncia / Brackets">Ortodoncia / Brackets</option>
+              <option value="Blanqueamiento dental">Blanqueamiento dental</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="quickShift">Horario que te acomoda mejor</label>
+            <select id="quickShift">
+              <option value="Por la mañana">Por la mañana (Matutino)</option>
+              <option value="Por la tarde">Por la tarde (Vespertino)</option>
+              <option value="Sábado">Fin de semana (Sábado)</option>
+              <option value="Lo antes posible">Lo antes posible (Urgente)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="quickName">Tu nombre (opcional)</label>
+            <input id="quickName" type="text" placeholder="Ej. Mariana López" />
+          </div>
+
+          <button class="btn btn-wa" style="width: 100%;" id="quickBookBtn">
+            Consultar disponibilidad por WhatsApp →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tratamientos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nuestros Tratamientos Principales</h2>
+          <p>Toca cualquier tratamiento para preguntar disponibilidad o costos directamente por WhatsApp.</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon">🔍</div>
+                <span class="tag">Primera visita</span>
+              </div>
+              <h3 style="margin-top:12px;">Valoración y Diagnóstico</h3>
+              <p>Revisión completa de dientes y encías con plan de tratamiento explicado sin letras chiquitas.</p>
+            </div>
+            <button class="btn btn-outline" data-service="Valoración y Diagnóstico">Agendar valoración →</button>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon">✨</div>
+                <span class="tag">Más solicitado</span>
+              </div>
+              <h3 style="margin-top:12px;">Limpieza con Ultrasonido</h3>
+              <p>Eliminación profunda y sin dolor de sarro, placa y manchas para prevenir caries y mal aliento.</p>
+            </div>
+            <button class="btn btn-outline" data-service="Limpieza Dental con Ultrasonido">Agendar limpieza →</button>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon">🦷</div>
+                <span class="tag">Estética</span>
+              </div>
+              <h3 style="margin-top:12px;">Resinas de Alta Estética</h3>
+              <p>Restauración de caries o fracturas al tono exacto de tu diente natural, libres de amalgama.</p>
+            </div>
+            <button class="btn btn-outline" data-service="Resinas Estéticas">Cotizar resina →</button>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon">😁</div>
+                <span class="tag">Alineación</span>
+              </div>
+              <h3 style="margin-top:12px;">Ortodoncia y Brackets</h3>
+              <p>Corrección de mordida y alineación dental con seguimiento mensual puntual y facilidades.</p>
+            </div>
+            <button class="btn btn-outline" data-service="Ortodoncia y Brackets">Pedir informes →</button>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon">💎</div>
+                <span class="tag">Sonrisa brillante</span>
+              </div>
+              <h3 style="margin-top:12px;">Blanqueamiento Dental</h3>
+              <p>Aclara varios tonos tu sonrisa cuidando tu esmalte dental bajo supervisión profesional.</p>
+            </div>
+            <button class="btn btn-outline" data-service="Blanqueamiento Dental">Preguntar promoción →</button>
+          </div>
+
+          <div class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon">⚡</div>
+                <span class="tag" style="background:#fef2f2; color:#dc2626;">Atención rápida</span>
+              </div>
+              <h3 style="margin-top:12px;">Dolor, Infección o Urgencia</h3>
+              <p>¿Molestia aguda, muela rota o inflamación? Escríbenos para darte espacio prioritario hoy mismo.</p>
+            </div>
+            <button class="btn btn-primary" data-service="Urgencia Dental (Dolor / Molestia)">Pedir turno urgente →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="opiniones" class="reviews-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Por qué nos recomiendan nuestros pacientes</h2>
+          <p>Atención cercana, puntualidad y tratamientos duraderos para toda la familia.</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Excelente trato desde que llegas, te explican exactamente qué necesitas sin inventarte tratamientos de más y los precios son muy accesibles."</p>
+            <div class="reviewer">— Paciente verificado</div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Agendé por WhatsApp súper rápido por un dolor de muela y me atendieron el mismo día con mucha paciencia y cero dolor."</p>
+            <div class="reviewer">— Paciente verificado</div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>"Consultorio muy limpio y puntual. Me hice limpieza y cambio de resinas y el resultado quedó súper natural."</p>
+            <div class="reviewer">— Paciente verificado</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ubicacion">
+      <div class="container">
+        <div class="location-box">
+          <div>
+            <div class="pill">📍 Ubicación y Contacto</div>
+            <h2 style="margin-bottom: 10px;" data-biz-name>Unidad Médico Dental</h2>
+            <p style="color: var(--muted); margin-bottom: 18px;">
+              Teléfono / WhatsApp directo: <strong data-biz-phone-display>33 1426 2691</strong><br />
+              Zona Metropolitana de <span data-biz-city>Guadalajara, Jal.</span>
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="mapsBtn">📍 Cómo llegar en Google Maps</a>
+              <a href="#" class="btn btn-outline" id="callBtn">📞 Llamar al consultorio</a>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin-bottom: 6px;">Horarios de Atención</h3>
+            <p style="font-size: 0.86rem; color: var(--muted);">Confirma disponibilidad de espacio por mensaje antes de acudir:</p>
+            <ul class="hours-list">
+              <li><span>Lunes a Viernes</span><strong>10:00 AM – 2:00 PM / 4:00 PM – 8:00 PM</strong></li>
+              <li><span>Sábados</span><strong>10:00 AM – 2:30 PM</strong></li>
+              <li><span>Domingos</span><span>Cerrado (Solo citas previas)</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong data-biz-name>Unidad Médico Dental</strong> • Todos los derechos reservados.<br />
+    Citas e informes directo por WhatsApp al <span data-biz-phone-display>33 1426 2691</span>.
+  </footer>
+
+  <a href="#" class="wa-fab" data-wa-general>
+    💬 Agendar por WhatsApp
+  </a>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const bizName = (params.get("nombre") || "Unidad Médico Dental").trim();
+      const rawPhone = (params.get("tel") || "33 1426 2691").trim();
+      const city = (params.get("ciudad") || "Guadalajara, Jal.").trim();
+
+      const digits = rawPhone.replace(/\D/g, "");
+      const waPhone = digits.length === 10 ? "52" + digits : (digits || "523314262691");
+      const displayPhone = digits.length === 10
+        ? `${digits.slice(0, 2)} ${digits.slice(2, 6)} ${digits.slice(6)}`
+        : rawPhone;
+
+      document.title = `${bizName} — Citas por WhatsApp`;
+      document.querySelectorAll("[data-biz-name]").forEach(el => { el.textContent = bizName; });
+      document.querySelectorAll("[data-biz-phone-display]").forEach(el => { el.textContent = displayPhone; });
+      document.querySelectorAll("[data-biz-city]").forEach(el => { el.textContent = city; });
+
+      function buildWaUrl(text) {
+        return `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`;
+      }
+
+      const defaultMsg = `Hola, vi la página web de ${bizName} y me gustaría consultar disponibilidad para agendar una cita.`;
+      document.querySelectorAll("[data-wa-general]").forEach(el => {
+        el.href = buildWaUrl(defaultMsg);
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+      });
+
+      document.getElementById("callBtn").href = `tel:+${waPhone}`;
+      document.getElementById("mapsBtn").href =
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bizName + " " + city)}`;
+
+      document.getElementById("quickBookBtn").addEventListener("click", () => {
+        const srv = document.getElementById("quickService").value;
+        const shift = document.getElementById("quickShift").value;
+        const patient = document.getElementById("quickName").value.trim();
+        const who = patient ? `Soy ${patient}. ` : "";
+        const msg = `Hola, vi la página web de ${bizName}. ${who}Me gustaría agendar cita para *${srv}* (preferencia: *${shift}*). ¿Qué horarios tienen disponibles?`;
+        window.open(buildWaUrl(msg), "_blank", "noopener,noreferrer");
+      });
+
+      document.querySelectorAll("[data-service]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const srv = btn.getAttribute("data-service");
+          const msg = `Hola, vi la página web de ${bizName} y me interesa información y horarios para: *${srv}*.`;
+          window.open(buildWaUrl(msg), "_blank", "noopener,noreferrer");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
