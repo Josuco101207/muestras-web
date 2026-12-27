@@ -3,172 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soluciones Web Premium para Negocios Locales</title>
+  <title>Muestras de Sitios Web para Negocios Locales</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07090e;
-      --card: #10141e;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --paper: #F5F3ED;
+      --ink: #161615;
+      --muted: #5F5E59;
+      --line: rgba(22, 22, 21, 0.14);
+      --line-dark: #161615;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      background:
-        radial-gradient(ellipse 70% 40% at 50% 0%, rgba(56, 189, 248, 0.14), transparent),
-        var(--bg);
-      color: var(--text);
-      padding: 56px 20px 80px;
+      font-family: "DM Sans", -apple-system, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
       line-height: 1.55;
+      padding: 48px 24px 80px;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1120px; margin: 0 auto; }
-    .hero-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
-    .pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: #7dd3fc;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+    a { text-decoration: none; color: inherit; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .mono {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      color: var(--muted);
+    }
+
+    header {
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
     }
     h1 {
-      font-size: clamp(2rem, 4.4vw, 3.1rem);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 300;
+      font-size: clamp(2.1rem, 4.3vw, 3.35rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      max-width: 18ch;
+      margin-top: 10px;
+    }
+    h1 em { font-style: italic; }
+    .intro {
+      max-width: 40ch;
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 320px;
+      gap: 32px;
+      align-items: center;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+      transition: opacity 0.18s ease;
+    }
+    .index-row:hover h2 { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+    @media (max-width: 860px) {
+      .index-row { grid-template-columns: 1fr; gap: 16px; }
+    }
+    .idx { font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--muted); }
+    .row-info h2 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 400;
+      font-size: 1.75rem;
+      margin: 4px 0 8px;
+    }
+    .row-info p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      max-width: 50ch;
       margin-bottom: 14px;
     }
-    .lead { color: var(--muted); font-size: 1.05rem; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
+    .open-label {
+      font-size: 0.85rem;
+      font-weight: 600;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(56, 189, 248, 0.4);
-    }
-    .thumb {
+    .preview-box {
       aspect-ratio: 16 / 10;
       overflow: hidden;
-      background: #182030;
+      border-radius: 2px;
+      border: 1px solid var(--line);
+      background: #e5e2d9;
     }
-    .thumb img {
+    .preview-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s ease;
     }
-    .card:hover .thumb img { transform: scale(1.06); }
-    .body {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
-      gap: 16px;
-    }
-    .tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #38bdf8;
-    }
-    .body h3 { font-size: 1.18rem; margin: 4px 0 6px; }
-    .body p { font-size: 0.88rem; color: var(--muted); }
-    a.btn {
-      display: block;
-      text-align: center;
-      padding: 11px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.88rem;
-      transition: background 0.2s;
-    }
-    a.btn:hover { background: #0284c7; border-color: #0284c7; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="hero-head">
-      <span class="pill">Diseño Web Orientado a Conversión</span>
-      <h1>Páginas Rápidas Conectadas Directo a WhatsApp</h1>
-      <p class="lead">Explora nuestras muestras interactivas optimizadas para celular, carga instantánea y agendado en segundos.</p>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <div class="thumb"><img src="./assets/dental-hero.webp" alt="Clínica Dental" /></div>
-        <div class="body">
-          <div>
-            <span class="tag">Salud & Consultorios</span>
-            <h3>Clínica Dental Boutique</h3>
-            <p>Agendador interactivo por turno, especialidades clínicas, preguntas frecuentes y Google Maps.</p>
-          </div>
-          <a class="btn" href="./dental.html">Abrir Demo en Vivo →</a>
-        </div>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="mono">Índice de Muestras en Vivo</span>
+        <h1>Diseño web directo para <em>negocios locales.</em></h1>
       </div>
+      <p class="intro">
+        Sitios rápidos pensados para abrirse desde el celular, mostrar ubicación en mapa y convertir visitas en mensajes directos a WhatsApp.
+      </p>
+    </header>
 
-      <div class="card">
-        <div class="thumb"><img src="./assets/barber-hero.webp" alt="Barbería Luxury" /></div>
-        <div class="body">
-          <div>
-            <span class="tag">Barbería & Grooming</span>
-            <h3>Barbería Gentleman's Club</h3>
-            <p>Lookbook fotográfico de estilos, menú de precios estilo club y reserva de silla en 10 segundos.</p>
-          </div>
-          <a class="btn" href="./barberia.html">Abrir Demo en Vivo →</a>
+    <main>
+      <a class="index-row" href="./dental.html">
+        <span class="idx">01</span>
+        <div class="row-info">
+          <span class="mono">Salud · Consultorios</span>
+          <h2>Consultorio y Clínica Dental</h2>
+          <p>Índice claro de tratamientos, barra rápida de solicitud de turno, criterios de consulta y mapa integrado.</p>
+          <span class="open-label">Abrir muestra en vivo →</span>
         </div>
-      </div>
+        <div class="preview-box"><img src="./assets/dental-hero.webp" alt="Vista previa consultorio dental" /></div>
+      </a>
 
-      <div class="card">
-        <div class="thumb"><img src="./assets/taller-moto.webp" alt="Taller de Motos" /></div>
-        <div class="body">
-          <div>
-            <span class="tag">Performance & Motos</span>
-            <h3>Taller Especializado de Motos</h3>
-            <p>Consola rápida de diagnóstico por falla y modelo, servicios técnicos y ruta directa al taller.</p>
-          </div>
-          <a class="btn" href="./taller.html?tipo=motos">Abrir Demo en Vivo →</a>
+      <a class="index-row" href="./barberia.html">
+        <span class="idx">02</span>
+        <div class="row-info">
+          <span class="mono">Oficio · Barbería</span>
+          <h2>Barbería Clásica y Contemporánea</h2>
+          <p>Menú impreso de cortes y precios, reserva rápida de silla por horario y archivo fotográfico de trabajos.</p>
+          <span class="open-label">Abrir muestra en vivo →</span>
         </div>
-      </div>
+        <div class="preview-box"><img src="./assets/barber-hero.webp" alt="Vista previa barbería" /></div>
+      </a>
 
-      <div class="card">
-        <div class="thumb"><img src="./assets/taller-auto.webp" alt="Taller Automotriz" /></div>
-        <div class="body">
-          <div>
-            <span class="tag">Mecánica Automotriz</span>
-            <h3>Centro de Servicio Automotriz</h3>
-            <p>Cotizador de afinación, frenos y escaneo OBD2 con presupuesto directo al WhatsApp del taller.</p>
-          </div>
-          <a class="btn" href="./taller.html?tipo=autos">Abrir Demo en Vivo →</a>
+      <a class="index-row" href="./taller.html?tipo=motos">
+        <span class="idx">03</span>
+        <div class="row-info">
+          <span class="mono">Mecánica · Motocicletas</span>
+          <h2>Taller Especializado de Motos</h2>
+          <p>Orden rápida de cotización por síntoma y cilindrada, tabla técnica de servicios y ruta directa en Google Maps.</p>
+          <span class="open-label">Abrir muestra en vivo →</span>
         </div>
-      </div>
-    </div>
+        <div class="preview-box"><img src="./assets/taller-moto.webp" alt="Vista previa taller de motos" /></div>
+      </a>
+
+      <a class="index-row" href="./taller.html?tipo=autos">
+        <span class="idx">04</span>
+        <div class="row-info">
+          <span class="mono">Mecánica · Automotriz</span>
+          <h2>Servicio Mecánico Automotriz</h2>
+          <p>Orden de ingreso para afinación, frenos o escaneo electrónico con envío directo al WhatsApp del mecánico.</p>
+          <span class="open-label">Abrir muestra en vivo →</span>
+        </div>
+        <div class="preview-box"><img src="./assets/taller-auto.webp" alt="Vista previa taller automotriz" /></div>
+      </a>
+    </main>
   </div>
 </body>
 </html>

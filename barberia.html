@@ -3,722 +3,678 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Barbería & Grooming — Aparta tu Silla por WhatsApp</title>
+  <title>Barbería · Cortes y Ritual de Barba</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07080b;
-      --obsidian: #0f1218;
-      --card: #141821;
-      --gold: #e5a93b;
-      --gold-bright: #fbbf24;
-      --gold-dim: rgba(229, 169, 59, 0.22);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
-      --wa: #22c55e;
+      --charcoal: #121110;
+      --charcoal-soft: #1B1917;
+      --bone: #EFEBE3;
+      --bone-dark: #E2DDD2;
+      --ink-dark: #141312;
+      --brass: #C69C53;
+      --cream-text: #F3F0E8;
+      --muted-dark: #9B958C;
+      --muted-light: #5C574F;
+      --rule-dark: rgba(243, 240, 232, 0.14);
+      --rule-light: rgba(20, 19, 18, 0.15);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: "DM Sans", -apple-system, sans-serif;
+      background: var(--charcoal);
+      color: var(--cream-text);
       line-height: 1.55;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 66px;
     }
+    @media (min-width: 769px) { body { padding-bottom: 0; } }
     a { text-decoration: none; color: inherit; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    button, select, input { font-family: inherit; }
 
-    /* Top Glass Header */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 90;
-      background: rgba(7, 8, 11, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-      gap: 14px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-family: "Oswald", sans-serif;
-      font-weight: 700;
-      font-size: 1.25rem;
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
-    .crest {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #fbbf24, #b45309);
-      color: #07080b;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 20px rgba(229, 169, 59, 0.32);
-      flex-shrink: 0;
-    }
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #cbd5e1;
-    }
-    .nav-links a:hover { color: var(--gold-bright); }
-    @media (max-width: 820px) { .nav-links { display: none; } }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
-    .btn {
+    /* Hairline Editorial Masthead */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(18, 17, 16, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+    .nav-bar {
+      height: 72px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+    @media (max-width: 820px) {
+      .nav-bar {
+        display: flex;
+        justify-content: space-between;
+      }
+      .nav-left { display: none; }
+    }
+    .nav-left {
+      display: flex;
+      gap: 26px;
+      color: var(--muted-dark);
+    }
+    .nav-left a:hover { color: var(--cream-text); }
+    .shop-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .nav-right { display: flex; justify-content: flex-end; }
+
+    .btn-brass {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border: none;
+      gap: 8px;
+      background: var(--brass);
+      color: #121110;
+      padding: 11px 20px;
+      border-radius: 2px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      border: 1px solid var(--brass);
       cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s ease;
+      transition: opacity 0.18s ease;
     }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-gold {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #090a0d;
-      box-shadow: 0 10px 26px -6px rgba(245, 158, 11, 0.45);
-    }
-    .btn-wa {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #041d0c;
-      box-shadow: 0 10px 26px -6px rgba(34, 197, 94, 0.4);
-    }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.04);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .btn-brass:hover { opacity: 0.9; }
 
-    /* Full-Bleed Cinematic Hero */
-    .hero {
-      position: relative;
-      min-height: 92vh;
-      padding: 124px 0 74px;
-      display: flex;
-      align-items: center;
-      background: #07080b;
-      overflow: hidden;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-image: url("./assets/barber-hero.webp");
-      background-size: cover;
-      background-position: center;
-      opacity: 0.42;
-      transform: scale(1.03);
-    }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 20% 40%, rgba(7, 8, 11, 0.45) 0%, rgba(7, 8, 11, 0.92) 72%),
-        linear-gradient(180deg, rgba(7, 8, 11, 0.65) 0%, rgba(7, 8, 11, 0.35) 45%, #07080b 100%);
-    }
-    .hero-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 40px;
-      align-items: center;
-    }
-    @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
-
-    .vip-pill {
+    .btn-ink {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(229, 169, 59, 0.14);
-      border: 1px solid var(--gold-dim);
-      color: var(--gold-bright);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
+      background: var(--ink-dark);
+      color: var(--bone);
+      padding: 12px 22px;
+      border-radius: 2px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border: 1px solid var(--ink-dark);
+      cursor: pointer;
+    }
+    .btn-ink:hover { opacity: 0.88; }
+
+    .btn-ghost-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 2px;
+      border: 1px solid var(--rule-dark);
+      color: var(--cream-text);
+      font-size: 0.84rem;
+      background: transparent;
+      cursor: pointer;
+    }
+    .btn-ghost-dark:hover { border-color: var(--brass); }
+
+    /* Poster Hero */
+    .hero { padding: 52px 0 64px; }
+    .hero-top {
+      display: grid;
+      grid-template-columns: 0.58fr 0.42fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+    @media (max-width: 900px) {
+      .hero-top { grid-template-columns: 1fr; gap: 20px; }
+      .hero { padding: 34px 0 44px; }
     }
     .hero h1 {
-      font-family: "Oswald", sans-serif;
-      font-size: clamp(2.6rem, 5.6vw, 4.4rem);
-      line-height: 0.98;
-      text-transform: uppercase;
-      letter-spacing: 0.01em;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.5rem, 5.2vw, 4.35rem);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--brass);
+    }
+    .hero-aside p {
+      color: var(--muted-dark);
+      font-size: 0.98rem;
       margin-bottom: 18px;
+      max-width: 44ch;
     }
-    .hero h1 span {
-      background: linear-gradient(135deg, #fde68a, #f59e0b);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: block;
-    }
-    .hero-sub {
-      font-size: 1.06rem;
-      color: #cbd5e1;
-      max-width: 520px;
+
+    .stage-photo {
+      width: 100%;
+      aspect-ratio: 21 / 9.5;
+      overflow: hidden;
+      border-radius: 2px;
+      background: var(--charcoal-soft);
       margin-bottom: 28px;
     }
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
-    }
-    .h-badge {
-      background: rgba(20, 24, 33, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-
-    /* VIP Booking Console */
-    .booking-console {
-      background: rgba(16, 20, 28, 0.86);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(229, 169, 59, 0.3);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
-    }
-    .console-title {
-      font-family: "Oswald", sans-serif;
-      font-size: 1.45rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      margin-bottom: 4px;
-    }
-    .console-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
-    .step-lbl {
-      display: block;
-      font-size: 0.73rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gold-bright);
-      margin-bottom: 8px;
-    }
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 16px;
-    }
-    .opt-pill {
-      padding: 8px 13px;
-      border-radius: 9px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-    .opt-pill:hover { border-color: var(--gold); color: #fff; }
-    .opt-pill.active {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #090a0d;
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.32);
-    }
-
-    /* Infinite Marquee Ticker */
-    .marquee {
-      background: linear-gradient(90deg, #b45309, #f59e0b, #b45309);
-      color: #07080b;
-      padding: 11px 0;
-      overflow: hidden;
-      white-space: nowrap;
-      font-family: "Oswald", sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .marquee-track {
-      display: inline-block;
-      animation: scrollMarquee 24s linear infinite;
-    }
-    @keyframes scrollMarquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    section { padding: 80px 0; }
-    .sec-head {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 48px;
-    }
-    .sec-head .tag {
-      color: var(--gold-bright);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 8px;
-    }
-    .sec-head h2 {
-      font-family: "Oswald", sans-serif;
-      font-size: clamp(2rem, 3.8vw, 2.9rem);
-      text-transform: uppercase;
-      line-height: 1.05;
-      margin-bottom: 10px;
-    }
-    .sec-head p { color: var(--muted); }
-
-    /* Visual Lookbook Gallery */
-    .lookbook-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 22px;
-    }
-    .look-card {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      aspect-ratio: 4 / 3.5;
-      border: 1px solid var(--border);
-      background: var(--card);
-      group: look;
-    }
-    .look-card img {
+    @media (max-width: 700px) { .stage-photo { aspect-ratio: 16 / 10.5; } }
+    .stage-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .look-card:hover img { transform: scale(1.07); }
-    .look-shade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(7,8,11,0.05) 30%, rgba(7,8,11,0.94) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 24px;
-    }
-    .look-tag {
-      align-self: flex-start;
-      background: rgba(245, 158, 11, 0.2);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: var(--gold-bright);
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .look-card h3 {
-      font-family: "Oswald", sans-serif;
-      font-size: 1.45rem;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .look-card p { font-size: 0.86rem; color: #cbd5e1; margin-bottom: 14px; }
 
-    /* Luxury Barbershop Menu Board */
-    .menu-section {
-      background: var(--obsidian);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .menu-board {
+    /* Tactile Chair Reservation Strip */
+    .chair-strip {
+      border-top: 1px solid var(--rule-dark);
+      border-bottom: 1px solid var(--rule-dark);
+      padding: 22px 0;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.3fr 0.9fr 0.9fr auto;
       gap: 20px;
+      align-items: end;
     }
-    @media (max-width: 860px) { .menu-board { grid-template-columns: 1fr; } }
-    .menu-row {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 24px;
-      transition: border-color 0.2s, transform 0.2s;
-      cursor: pointer;
+    @media (max-width: 900px) {
+      .chair-strip { grid-template-columns: 1fr; gap: 14px; }
     }
-    .menu-row:hover {
-      border-color: var(--gold);
-      transform: translateY(-3px);
-    }
-    .menu-row.vip {
-      border-color: rgba(245, 158, 11, 0.55);
-      background: linear-gradient(145deg, #171c27, #12151d);
-    }
-    .row-line {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
+    .c-field label {
+      display: block;
+      color: var(--brass);
       margin-bottom: 6px;
     }
-    .row-name {
-      font-family: "Oswald", sans-serif;
-      font-size: 1.2rem;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+    .c-field select {
+      width: 100%;
+      background: var(--charcoal-soft);
+      color: var(--cream-text);
+      border: 1px solid var(--rule-dark);
+      padding: 11px 12px;
+      border-radius: 2px;
+      font-size: 0.92rem;
     }
-    .dots {
-      flex: 1;
-      border-bottom: 1px dashed rgba(229, 169, 59, 0.35);
-      transform: translateY(-4px);
+    .c-field select:focus { outline: 1px solid var(--brass); }
+
+    /* Warm Cotton Paper Section: The Letterpress Service Menu */
+    .paper-section {
+      background: var(--bone);
+      color: var(--ink-dark);
+      padding: 88px 0;
     }
-    .row-price {
-      font-family: "Oswald", sans-serif;
-      font-size: 1.3rem;
-      color: var(--gold-bright);
-      font-weight: 700;
-    }
-    .row-desc { font-size: 0.87rem; color: var(--muted); margin-bottom: 12px; }
-    .row-foot {
+    @media (max-width: 820px) { .paper-section { padding: 56px 0; } }
+
+    .menu-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      font-weight: 700;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 26px;
+      border-bottom: 2px solid var(--ink-dark);
+      margin-bottom: 12px;
     }
-    .row-cta { color: var(--gold-bright); text-transform: uppercase; letter-spacing: 0.06em; }
-
-    /* Location & Hours */
-    .club-location {
-      background: linear-gradient(145deg, #131720, #0d1016);
-      border: 1px solid rgba(229, 169, 59, 0.25);
-      border-radius: 26px;
-      padding: 38px;
+    .menu-header h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.05;
+    }
+    .menu-columns {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 56px;
     }
-    @media (max-width: 820px) { .club-location { grid-template-columns: 1fr; padding: 26px; } }
-    .hours-list { list-style: none; margin-top: 14px; }
-    .hours-list li {
+    @media (max-width: 860px) { .menu-columns { grid-template-columns: 1fr; } }
+
+    .m-row {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--rule-light);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .m-row:hover .m-title { color: #7A5821; }
+    .m-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+    .m-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.24rem;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+    .m-price {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .m-desc {
+      font-size: 0.9rem;
+      color: var(--muted-light);
+      margin-bottom: 8px;
+      max-width: 48ch;
+    }
+    .m-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted-light);
+    }
+    .m-book {
+      color: var(--ink-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .menu-footnote {
+      margin-top: 24px;
+      font-size: 0.78rem;
+      color: var(--muted-light);
+    }
+
+    /* Staggered Editorial Lookbook Spread (Asymmetric 7 : 5 offset) */
+    .lookbook-sec { padding: 88px 0; }
+    @media (max-width: 820px) { .lookbook-sec { padding: 56px 0; } }
+
+    .spread-head {
+      margin-bottom: 48px;
+      max-width: 540px;
+    }
+    .spread-head h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(1.95rem, 3.5vw, 2.8rem);
+      margin-top: 10px;
+    }
+    .stagger-grid {
+      display: grid;
+      grid-template-columns: 0.56fr 0.44fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .stagger-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+    .look-item-offset { margin-top: 72px; }
+    @media (max-width: 860px) { .look-item-offset { margin-top: 0; } }
+
+    .look-photo {
+      border-radius: 2px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3.3;
+      background: var(--charcoal-soft);
+      margin-bottom: 14px;
+    }
+    .look-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .look-cap-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--rule-dark);
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    .look-cap-head h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+    }
+    .look-cap-p {
+      font-size: 0.9rem;
+      color: var(--muted-dark);
+      margin-bottom: 14px;
+    }
+
+    /* Paper Footer & Live Google Map */
+    .location-paper {
+      background: var(--bone-dark);
+      color: var(--ink-dark);
+      padding: 76px 0;
+      border-top: 1px solid var(--rule-light);
+    }
+    .loc-grid {
+      display: grid;
+      grid-template-columns: 0.45fr 0.55fr;
+      gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .loc-grid { grid-template-columns: 1fr; gap: 32px; } }
+    .loc-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      margin: 10px 0 14px;
+    }
+    .hours-rows {
+      margin: 22px 0 28px;
+      border-top: 1px solid var(--ink-dark);
+    }
+    .h-row {
       display: flex;
       justify-content: space-between;
       padding: 11px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 0.92rem;
+      border-bottom: 1px solid var(--rule-light);
+      font-size: 0.9rem;
+    }
+    .map-wrap {
+      height: 370px;
+      border: 1px solid var(--ink-dark);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(25%) contrast(102%);
     }
 
     footer {
-      text-align: center;
-      padding: 32px 20px 96px;
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border);
+      background: var(--charcoal);
+      color: var(--muted-dark);
+      padding: 26px 0;
+      border-top: 1px solid var(--rule-dark);
+      font-size: 0.82rem;
     }
-    .wa-float {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 95;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #041e0c;
-      padding: 14px 22px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.88rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      box-shadow: 0 14px 30px rgba(34, 197, 94, 0.4);
+    .foot-flex {
       display: flex;
-      align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mobile-dock { display: none; }
+    @media (max-width: 768px) {
+      .mobile-dock {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 80;
+        display: grid;
+        grid-template-columns: 0.36fr 0.64fr;
+        background: var(--charcoal);
+        border-top: 1px solid var(--rule-dark);
+      }
+      .mobile-dock a {
+        padding: 15px 12px;
+        text-align: center;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .m-call { color: var(--cream-text); border-right: 1px solid var(--rule-dark); }
+      .m-wa { background: var(--brass); color: #121110; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <div class="crest">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-        </div>
-        <span data-biz-name>LA OSCURA BARBERIA</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#lookbook">Lookbook</a>
-        <a href="#menu">Menú & Precios</a>
+    <div class="wrap nav-bar">
+      <nav class="nav-left mono">
+        <a href="#menu">Lista de Precios</a>
+        <a href="#archivo">Cortes</a>
         <a href="#ubicacion">Ubicación</a>
       </nav>
-      <a href="#" class="btn btn-gold" data-wa-general>Apartar Turno</a>
+      <a href="#" class="shop-title" data-biz-name>LA OSCURA BARBERIA</a>
+      <div class="nav-right">
+        <a href="#" class="btn-brass" data-wa-general>Apartar Turno</a>
+      </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-overlay"></div>
-    <div class="container hero-grid">
-      <div>
-        <div class="vip-pill">✦ Barbería de Precisión • Cita o Sin Cita</div>
-        <h1>
-          Domina tu imagen en
-          <span data-biz-name>LA OSCURA BARBERIA</span>
-        </h1>
-        <p class="hero-sub">Desvanecidos limpios al milímetro, ritual de barba con toalla caliente y atención puntual. Aparta tu silla por WhatsApp en 10 segundos y llega directo a pasar.</p>
-
-        <div style="display:flex; flex-wrap:wrap; gap:12px;">
-          <a href="#menu" class="btn btn-gold">Ver Menú de Cortes</a>
-          <a href="#lookbook" class="btn btn-outline">Explorar Estilos</a>
-        </div>
-
-        <div class="hero-badges">
-          <div class="h-badge">★ 5.0 Calidad Recomendada</div>
-          <div class="h-badge">✦ Navaja nueva garantizada</div>
-          <div class="h-badge">✦ Confirmación inmediata</div>
-        </div>
-      </div>
-
-      <div class="booking-console">
-        <div class="console-title">Aparta tu Silla</div>
-        <p class="console-sub">Toca tu servicio y horario preferido para enviarlo listo a WhatsApp:</p>
-
-        <span class="step-lbl">1. Elige tu Servicio</span>
-        <div class="pill-group" id="cutChips">
-          <button type="button" class="opt-pill active" data-val="Corte / Fade de Precisión">Corte / Fade</button>
-          <button type="button" class="opt-pill" data-val="Paquete Corte + Barba Toalla Caliente">Corte + Barba VIP</button>
-          <button type="button" class="opt-pill" data-val="Ritual de Barba + Ceja">Solo Barba</button>
-          <button type="button" class="opt-pill" data-val="Servicio VIP Completo + Mascarilla">Paquete VIP</button>
-        </div>
-
-        <span class="step-lbl">2. ¿Para qué día?</span>
-        <div class="pill-group" id="dayChips">
-          <button type="button" class="opt-pill active" data-val="Hoy mismo">Hoy</button>
-          <button type="button" class="opt-pill" data-val="Mañana">Mañana</button>
-          <button type="button" class="opt-pill" data-val="Fin de semana">Viernes / Sábado</button>
-        </div>
-
-        <span class="step-lbl">3. Horario aproximado</span>
-        <div class="pill-group" id="hourChips">
-          <button type="button" class="opt-pill active" data-val="Lo más pronto posible">Lo más pronto</button>
-          <button type="button" class="opt-pill" data-val="11:00 AM - 2:00 PM">11 AM – 2 PM</button>
-          <button type="button" class="opt-pill" data-val="2:00 PM - 5:00 PM">2 PM – 5 PM</button>
-          <button type="button" class="opt-pill" data-val="5:00 PM - 8:00 PM">5 PM – 8 PM</button>
-        </div>
-
-        <button type="button" class="btn btn-wa" style="width:100%; padding:14px;" id="sendTurnBtn">
-          Apartar Turno en WhatsApp →
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee">
-    <div class="marquee-track">
-      SKIN & MID FADE ✦ RITUAL DE TOALLA CALIENTE ✦ PERFILADO A NAVAJA ✦ DISEÑO DE CEJA ✦ PUNTUALIDAD GARANTIZADA ✦ SKIN & MID FADE ✦ RITUAL DE TOALLA CALIENTE ✦ PERFILADO A NAVAJA ✦ DISEÑO DE CEJA ✦ PUNTUALIDAD GARANTIZADA ✦
-    </div>
-  </div>
-
-  <section id="lookbook">
-    <div class="container">
-      <div class="sec-head">
-        <span class="tag">Lookbook & Especialidades</span>
-        <h2>Acabados que hablan por sí solos</h2>
-        <p>Toca el estilo que buscas para agendar tu espacio directo con nuestros barberos.</p>
-      </div>
-
-      <div class="lookbook-grid">
-        <div class="look-card">
-          <img src="./assets/barber-fade.webp" alt="Skin y Mid Fade moderno" loading="lazy" />
-          <div class="look-shade">
-            <span class="look-tag">Tendencia #1</span>
-            <h3>Skin, Mid & Taper Fade</h3>
-            <p>Degradado limpio sin marcas, textura superior moderna y contornos definidos a navaja.</p>
-            <button class="btn btn-gold" data-cut="Skin / Mid Fade">Pedir este corte →</button>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <div>
+            <span class="mono" style="color:var(--brass); display:block; margin-bottom:14px;">
+              Con cita y por orden de llegada · <span data-biz-city>Guadalajara, Jal.</span>
+            </span>
+            <h1>Oficio clásico, trazo limpio y <em>buen pulso.</em></h1>
+          </div>
+          <div class="hero-aside">
+            <p>
+              En <strong style="color:var(--cream-text); font-weight:500;" data-biz-name>LA OSCURA BARBERIA</strong> trabajamos cada corte y barba sin carreras, con navaja nueva frente a ti y horarios puntuales apartando por WhatsApp.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="#menu" class="btn-ghost-dark">Ver lista de precios</a>
+              <a href="#" class="btn-brass" data-wa-general>Escribir al WhatsApp →</a>
+            </div>
           </div>
         </div>
 
-        <div class="look-card">
-          <img src="./assets/barber-beard.webp" alt="Ritual de barba con toalla caliente" loading="lazy" />
-          <div class="look-shade">
-            <span class="look-tag">experiencia VIP</span>
-            <h3>Ritual de Barba & Toalla Caliente</h3>
-            <p>Vapor aromático para abrir poros, perfilado simétrico a navaja libre y bálsamo hidratante.</p>
-            <button class="btn btn-gold" data-cut="Corte + Ritual de Barba">Apartar ritual →</button>
-          </div>
+        <div class="stage-photo">
+          <img src="./assets/barber-hero.webp" alt="Trabajo de corte en silla de barbería" />
         </div>
 
-        <div class="look-card">
-          <img src="./assets/barber-hero.webp" alt="Corte ejecutivo y grooming" loading="lazy" />
-          <div class="look-shade">
-            <span class="look-tag">Clásico & Urbano</span>
-            <h3>Corte Ejecutivo & Tijera</h3>
-            <p>Estructura clásica o crop europeo adaptado a tus facciones para que peine fácil todos los días.</p>
-            <button class="btn btn-gold" data-cut="Corte Ejecutivo / Tijera">Apartar turno →</button>
+        <div class="chair-strip">
+          <div class="c-field">
+            <label class="mono" for="selCut">01 / Servicio</label>
+            <select id="selCut">
+              <option value="Corte clásico o Fade">Corte clásico o Fade</option>
+              <option value="Corte + Barba con toalla caliente">Corte + Barba con toalla caliente</option>
+              <option value="Arreglo de barba y ceja">Arreglo de barba y ceja</option>
+              <option value="Servicio completo (Corte + Barba + Facial)">Servicio completo con mascarilla</option>
+              <option value="Corte infantil / escolar">Corte infantil / escolar</option>
+            </select>
           </div>
+
+          <div class="c-field">
+            <label class="mono" for="selDay">02 / Día</label>
+            <select id="selDay">
+              <option value="para hoy">Hoy</option>
+              <option value="para mañana">Mañana</option>
+              <option value="para el fin de semana">Viernes o Sábado</option>
+            </select>
+          </div>
+
+          <div class="c-field">
+            <label class="mono" for="selSlot">03 / Horario</label>
+            <select id="selSlot">
+              <option value="en el primer espacio libre">Primer espacio libre</option>
+              <option value="entre 10:00 y 14:00">Mañana (10:00 – 14:00)</option>
+              <option value="entre 14:00 y 17:30">Tarde (14:00 – 17:30)</option>
+              <option value="después de las 18:00">Noche (18:00 – 20:30)</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn-brass" style="height:44px; padding:0 24px;" id="reserveChairBtn">
+            Apartar silla →
+          </button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="menu" class="menu-section">
-    <div class="container">
-      <div class="sec-head">
-        <span class="tag">Lista de Servicios</span>
-        <h2>Menú de Barbería</h2>
-        <p>Haz clic en cualquier servicio para apartar tu horario directo por WhatsApp.</p>
+    <section id="menu" class="paper-section">
+      <div class="wrap">
+        <div class="menu-header">
+          <div>
+            <span class="mono" style="color:var(--muted-light);">01 / Servicios de Silla</span>
+            <h2>Menú de Barbería</h2>
+          </div>
+          <span class="mono" style="color:var(--muted-light);">Toca cualquier servicio para apartar turno</span>
+        </div>
+
+        <div class="menu-columns">
+          <div class="m-row" data-cut="Corte + Barba con toalla caliente">
+            <div class="m-top">
+              <span class="m-title">Corte + Barba Toalla Caliente</span>
+              <span class="m-price">$280*</span>
+            </div>
+            <p class="m-desc">Desvanecido o corte a tijera más ritual tradicional de barba con vapor caliente, navaja libre, bálsamo y limpieza de ceja.</p>
+            <div class="m-meta mono">
+              <span>55 MIN · RECOMENDADO</span>
+              <span class="m-book">Apartar →</span>
+            </div>
+          </div>
+
+          <div class="m-row" data-cut="Corte de cabello / Fade">
+            <div class="m-top">
+              <span class="m-title">Corte de Cabello / Fade</span>
+              <span class="m-price">$180*</span>
+            </div>
+            <p class="m-desc">Low, Mid, High, Taper Fade o corte clásico ejecutivo con delineado a navaja en nuca y patillas, más estilizado.</p>
+            <div class="m-meta mono">
+              <span>40 MIN</span>
+              <span class="m-book">Apartar →</span>
+            </div>
+          </div>
+
+          <div class="m-row" data-cut="Ritual de barba y ceja">
+            <div class="m-top">
+              <span class="m-title">Perfilado de Barba y Ceja</span>
+              <span class="m-price">$140*</span>
+            </div>
+            <p class="m-desc">Rebaje uniforme a máquina, simetría en mejillas y cuello, compresa caliente aromática, loción cierre de poros y ceja.</p>
+            <div class="m-meta mono">
+              <span>25 MIN</span>
+              <span class="m-book">Apartar →</span>
+            </div>
+          </div>
+
+          <div class="m-row" data-cut="Servicio completo VIP">
+            <div class="m-top">
+              <span class="m-title">Servicio Completo de la Casa</span>
+              <span class="m-price">$350*</span>
+            </div>
+            <p class="m-desc">Corte detallado + arreglo de barba con toalla caliente + mascarilla exfoliante para limpieza facial y diseño de ceja.</p>
+            <div class="m-meta mono">
+              <span>70 MIN</span>
+              <span class="m-book">Apartar →</span>
+            </div>
+          </div>
+
+          <div class="m-row" data-cut="Corte infantil o escolar">
+            <div class="m-top">
+              <span class="m-title">Corte Infantil / Escolar</span>
+              <span class="m-price">$150*</span>
+            </div>
+            <p class="m-desc">Corte escolar clásico o moderno para niños, trabajado con calma y acabado limpio.</p>
+            <div class="m-meta mono">
+              <span>30 MIN</span>
+              <span class="m-book">Apartar →</span>
+            </div>
+          </div>
+
+          <div class="m-row" data-cut="Diseño o greca personalizada">
+            <div class="m-top">
+              <span class="m-title">Diseño a Navaja / Grecas</span>
+              <span class="m-price">A COTIZAR</span>
+            </div>
+            <p class="m-desc">Trazos limpios y diseño libre. Puedes enviarnos foto de referencia directo al WhatsApp antes de pasar.</p>
+            <div class="m-meta mono">
+              <span>REFERENCIA POR CHAT</span>
+              <span class="m-book">Mandar foto →</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="menu-footnote">*Precios de muestra en vista previa; se ajustan a la tarifa exacta de la barbería.</p>
       </div>
+    </section>
 
-      <div class="menu-board">
-        <div class="menu-row vip" data-cut="Paquete Corte + Barba Completa">
-          <div class="row-line">
-            <span class="row-name">Corte + Barba Toalla Caliente ★</span>
-            <span class="dots"></span>
-            <span class="row-price">$280*</span>
-          </div>
-          <p class="row-desc">El favorito de la casa: fade o corte clásico + ritual completo de barba con toalla caliente, navaja y peinado.</p>
-          <div class="row-foot">
-            <span style="color:#94a3b8;">⏱ 55 min • Incluye ceja</span>
-            <span class="row-cta">Apartar ahora →</span>
-          </div>
+    <section id="archivo" class="lookbook-sec">
+      <div class="wrap">
+        <div class="spread-head">
+          <span class="mono" style="color:var(--brass);">02 / Detalle en Silla</span>
+          <h2>Trabajo hecho para verse bien toda la semana, no solo al salir.</h2>
         </div>
 
-        <div class="menu-row" data-cut="Corte de Cabello / Fade">
-          <div class="row-line">
-            <span class="row-name">Corte Clásico o Fade</span>
-            <span class="dots"></span>
-            <span class="row-price">$180*</span>
-          </div>
-          <p class="row-desc">Low, Mid, High, Taper Fade o corte a tijera con delineado limpio de contornos y producto de estilizado.</p>
-          <div class="row-foot">
-            <span style="color:#94a3b8;">⏱ 40 min</span>
-            <span class="row-cta">Apartar →</span>
-          </div>
-        </div>
+        <div class="stagger-grid">
+          <article>
+            <div class="look-photo">
+              <img src="./assets/barber-fade.webp" alt="Detalle de degradado limpio" loading="lazy" />
+            </div>
+            <div class="look-cap-head">
+              <h3>Degradados sin escalones</h3>
+              <span class="mono" style="color:var(--brass);">N° 01</span>
+            </div>
+            <p class="look-cap-p">Respetamos la caída natural de tu cabello y la forma del cráneo para que el corte crezca parejo y peine sin esfuerzo.</p>
+            <button type="button" class="btn-ghost-dark" data-cut="Skin o Mid Fade">Apartar turno para Fade →</button>
+          </article>
 
-        <div class="menu-row" data-cut="Ritual de Barba y Ceja">
-          <div class="row-line">
-            <span class="row-name">Diseño de Barba + Ceja</span>
-            <span class="dots"></span>
-            <span class="row-price">$140*</span>
-          </div>
-          <p class="row-desc">Rebaje a máquina, simetría según tu rostro, toalla caliente relajante, loción aftershave y limpieza de ceja.</p>
-          <div class="row-foot">
-            <span style="color:#94a3b8;">⏱ 25 min</span>
-            <span class="row-cta">Apartar →</span>
-          </div>
-        </div>
-
-        <div class="menu-row" data-cut="Experiencia VIP Completa">
-          <div class="row-line">
-            <span class="row-name">Servicio Presidencial VIP</span>
-            <span class="dots"></span>
-            <span class="row-price">$360*</span>
-          </div>
-          <p class="row-desc">Corte a detalle + ritual de barba con vapor + mascarilla facial exfoliante para puntos negros + diseño de ceja.</p>
-          <div class="row-foot">
-            <span style="color:#94a3b8;">⏱ 70 min</span>
-            <span class="row-cta">Apartar →</span>
-          </div>
-        </div>
-
-        <div class="menu-row" data-cut="Corte Infantil / Escolar">
-          <div class="row-line">
-            <span class="row-name">Corte Junior / Escolar</span>
-            <span class="dots"></span>
-            <span class="row-price">$150*</span>
-          </div>
-          <p class="row-desc">Corte escolar impecable o moderno para niños, atendido con paciencia y excelente ambiente.</p>
-          <div class="row-foot">
-            <span style="color:#94a3b8;">⏱ 30 min</span>
-            <span class="row-cta">Apartar →</span>
-          </div>
-        </div>
-
-        <div class="menu-row" data-cut="Corte con Diseño / Greca">
-          <div class="row-line">
-            <span class="row-name">Grecas & Diseño Freestyle</span>
-            <span class="dots"></span>
-            <span class="row-price">Cotizar</span>
-          </div>
-          <p class="row-desc">Líneas precisas y diseño personalizado a navaja. Mándanos foto de tu idea directo al WhatsApp.</p>
-          <div class="row-foot">
-            <span style="color:#94a3b8;">📲 Envía referencia</span>
-            <span class="row-cta">Mandar foto →</span>
-          </div>
+          <article class="look-item-offset">
+            <div class="look-photo">
+              <img src="./assets/barber-beard.webp" alt="Arreglo de barba con toalla caliente y navaja" loading="lazy" />
+            </div>
+            <div class="look-cap-head">
+              <h3>Toalla caliente y navaja libre</h3>
+              <span class="mono" style="color:var(--brass);">N° 02</span>
+            </div>
+            <p class="look-cap-p">El vapor suaviza el vello antes de pasar el filo nuevo, evitando irritación en el cuello y dejando líneas simétricas.</p>
+            <button type="button" class="btn-ghost-dark" data-cut="Corte + Ritual de Barba">Apartar Corte + Barba →</button>
+          </article>
         </div>
       </div>
-      <p style="text-align:center; color:#64748b; font-size:0.78rem; margin-top:18px;">*Precios ilustrativos de muestra (se configuran con la lista exacta de tu barbería).</p>
-    </div>
-  </section>
+    </section>
 
-  <section id="ubicacion">
-    <div class="container">
-      <div class="club-location">
+    <section id="ubicacion" class="location-paper">
+      <div class="wrap loc-grid">
         <div>
-          <span class="vip-pill">📍 Ubicación & Contacto</span>
-          <h2 style="font-family:'Oswald',sans-serif; font-size:2.1rem; text-transform:uppercase; margin-bottom:10px;" data-biz-name>LA OSCURA BARBERIA</h2>
-          <p style="color:var(--muted); margin-bottom:22px;">
-            WhatsApp directo para turnos: <strong style="color:#fff;" data-biz-phone-display>33 1575 0626</strong><br />
-            Zona Metropolitana de <span data-biz-city>Guadalajara, Jal.</span>
+          <span class="mono" style="color:var(--muted-light);">03 / Dónde Estamos</span>
+          <h2 class="loc-title" data-biz-name>LA OSCURA BARBERIA</h2>
+          <p style="color:var(--muted-light); font-size:0.95rem;">
+            Turnos y consultas al <strong style="color:var(--ink-dark);" data-biz-phone-display>33 1575 0626</strong><br />
+            <span data-biz-city>Guadalajara, Jal.</span>
           </p>
-          <div style="display:flex; flex-wrap:wrap; gap:12px;">
-            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold" id="mapsBtn">Cómo llegar en Google Maps ↗</a>
-            <a href="#" class="btn btn-outline" id="callBtn">Llamar a Barbería</a>
+
+          <div class="hours-rows">
+            <div class="h-row">
+              <span>Lunes a Viernes</span>
+              <strong class="mono" style="font-size:0.82rem;">10:00 – 20:30</strong>
+            </div>
+            <div class="h-row">
+              <span>Sábados</span>
+              <strong class="mono" style="font-size:0.82rem;">10:00 – 20:00</strong>
+            </div>
+            <div class="h-row">
+              <span>Domingos</span>
+              <span>Consultar por WhatsApp</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn-ink" id="mapsBtn">Cómo llegar en Google Maps ↗</a>
+            <a href="#" class="btn-ink" style="background:transparent; color:var(--ink-dark);" id="callBtn">Llamar</a>
           </div>
         </div>
 
-        <div>
-          <h3 style="font-family:'Oswald',sans-serif; font-size:1.35rem; text-transform:uppercase;">Horarios de Atención</h3>
-          <p style="font-size:0.86rem; color:var(--muted);">Recibimos clientes sin cita y turnos apartados por WhatsApp:</p>
-          <ul class="hours-list">
-            <li><span>Lunes a Viernes</span><strong>10:00 AM – 8:30 PM</strong></li>
-            <li><span>Sábados</span><strong>10:00 AM – 8:00 PM</strong></li>
-            <li><span>Domingos</span><span style="color:var(--gold-bright);">Consultar por WhatsApp</span></li>
-          </ul>
+        <div class="map-wrap">
+          <iframe id="mapIframe" title="Ubicación de la barbería en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
-    <strong style="color:#fff;" data-biz-name>LA OSCURA BARBERIA</strong> • Todos los derechos reservados.<br />
-    Turnos al WhatsApp <span data-biz-phone-display>33 1575 0626</span>
+    <div class="wrap foot-flex">
+      <span data-biz-name>LA OSCURA BARBERIA</span>
+      <span class="mono">WHATSAPP <span data-biz-phone-display>33 1575 0626</span></span>
+    </div>
   </footer>
 
-  <a href="#" class="wa-float" data-wa-general>
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    Apartar Turno
-  </a>
+  <div class="mobile-dock">
+    <a href="#" class="m-call" id="mobileCallBtn">Llamar</a>
+    <a href="#" class="m-wa" data-wa-general>Apartar en WhatsApp →</a>
+  </div>
 
   <script>
     (function () {
@@ -733,7 +689,7 @@
         ? `${digits.slice(0, 2)} ${digits.slice(2, 6)} ${digits.slice(6)}`
         : rawPhone;
 
-      document.title = `${bizName} — Barbería & Citas por WhatsApp`;
+      document.title = `${bizName} · Barbería`;
       document.querySelectorAll("[data-biz-name]").forEach(el => { el.textContent = bizName; });
       document.querySelectorAll("[data-biz-phone-display]").forEach(el => { el.textContent = displayPhone; });
       document.querySelectorAll("[data-biz-city]").forEach(el => { el.textContent = city; });
@@ -742,7 +698,7 @@
         return `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`;
       }
 
-      const defaultMsg = `Hola, vi la página web de ${bizName} y quiero apartar turno para corte. ¿Qué horarios tienen libres hoy?`;
+      const defaultMsg = `Qué tal, vi la página de ${bizName} y quiero apartar turno para corte. ¿Qué horarios tienen libres?`;
       document.querySelectorAll("[data-wa-general]").forEach(el => {
         el.href = buildWaUrl(defaultMsg);
         el.target = "_blank";
@@ -750,31 +706,24 @@
       });
 
       document.getElementById("callBtn").href = `tel:+${waPhone}`;
-      document.getElementById("mapsBtn").href =
-        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bizName + " " + city)}`;
+      document.getElementById("mobileCallBtn").href = `tel:+${waPhone}`;
 
-      ["cutChips", "dayChips", "hourChips"].forEach(id => {
-        const box = document.getElementById(id);
-        box.addEventListener("click", (e) => {
-          const pill = e.target.closest(".opt-pill");
-          if (!pill) return;
-          box.querySelectorAll(".opt-pill").forEach(p => p.classList.remove("active"));
-          pill.classList.add("active");
-        });
-      });
+      const query = encodeURIComponent(`${bizName} ${city}`);
+      document.getElementById("mapsBtn").href = `https://www.google.com/maps/search/?api=1&query=${query}`;
+      document.getElementById("mapIframe").src = `https://maps.google.com/maps?q=${query}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
 
-      document.getElementById("sendTurnBtn").addEventListener("click", () => {
-        const srv = document.querySelector("#cutChips .opt-pill.active")?.dataset.val || "Corte";
-        const day = document.querySelector("#dayChips .opt-pill.active")?.dataset.val || "Hoy";
-        const hr = document.querySelector("#hourChips .opt-pill.active")?.dataset.val || "";
-        const msg = `Hola, vi la página de ${bizName}. Quiero apartar turno para *${srv}* (*${day}*, horario: *${hr}*). ¿Tienen silla disponible?`;
+      document.getElementById("reserveChairBtn").addEventListener("click", () => {
+        const srv = document.getElementById("selCut").value;
+        const day = document.getElementById("selDay").value;
+        const slot = document.getElementById("selSlot").value;
+        const msg = `Qué tal, vi la página de ${bizName}. Quiero apartar turno para ${srv} ${day}, ${slot}. ¿Tienen espacio?`;
         window.open(buildWaUrl(msg), "_blank", "noopener,noreferrer");
       });
 
       document.querySelectorAll("[data-cut]").forEach(el => {
         el.addEventListener("click", () => {
           const cut = el.getAttribute("data-cut");
-          const msg = `Hola, vi la página de ${bizName} y quiero apartar turno para: *${cut}*. ¿Qué horarios tienen disponibles?`;
+          const msg = `Qué tal, vi la página de ${bizName} y me gustaría apartar turno para: ${cut}. ¿Qué horarios tienen disponibles?`;
           window.open(buildWaUrl(msg), "_blank", "noopener,noreferrer");
         });
       });
