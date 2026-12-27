@@ -3,103 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catálogo de Páginas Web para Negocios Locales</title>
+  <title>Soluciones Web Premium para Negocios Locales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #07090e;
+      --card: #10141e;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: #0f1117;
-      color: #f1f5f9;
-      padding: 40px 18px;
-      line-height: 1.5;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background:
+        radial-gradient(ellipse 70% 40% at 50% 0%, rgba(56, 189, 248, 0.14), transparent),
+        var(--bg);
+      color: var(--text);
+      padding: 56px 20px 80px;
+      line-height: 1.55;
     }
-    .container { max-width: 920px; margin: 0 auto; }
-    .badge {
+    .container { max-width: 1120px; margin: 0 auto; }
+    .hero-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+    .pill {
       display: inline-block;
-      background: rgba(59, 130, 246, 0.15);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
-    h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 4vw, 2.35rem); }
-    .sub { color: #94a3b8; margin: 0 0 32px; max-width: 620px; }
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .lead { color: var(--muted); font-size: 1.05rem; }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
     }
     .card {
-      background: #171c26;
-      border: 1px solid #283142;
-      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #182030;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .card:hover .thumb img { transform: scale(1.06); }
+    .body {
       padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      flex: 1;
       gap: 16px;
     }
-    .icon { font-size: 1.9rem; margin-bottom: 8px; }
-    .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
-    .card p { margin: 0; font-size: 0.88rem; color: #94a3b8; }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #38bdf8;
+    }
+    .body h3 { font-size: 1.18rem; margin: 4px 0 6px; }
+    .body p { font-size: 0.88rem; color: var(--muted); }
     a.btn {
-      display: inline-block;
+      display: block;
       text-align: center;
-      background: #2563eb;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: #fff;
       text-decoration: none;
-      padding: 10px 14px;
-      border-radius: 10px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      transition: background 0.2s;
     }
-    a.btn:hover { background: #1d4ed8; }
+    a.btn:hover { background: #0284c7; border-color: #0284c7; }
   </style>
 </head>
 <body>
   <div class="container">
-    <span class="badge">Soluciones Web Rápidas</span>
-    <h1>Páginas Web enfocadas en Citas y Ventas por WhatsApp</h1>
-    <p class="sub">Muestras interactivas optimizadas para celular, carga instantánea y conexión directa con WhatsApp y Google Maps.</p>
+    <div class="hero-head">
+      <span class="pill">Diseño Web Orientado a Conversión</span>
+      <h1>Páginas Rápidas Conectadas Directo a WhatsApp</h1>
+      <p class="lead">Explora nuestras muestras interactivas optimizadas para celular, carga instantánea y agendado en segundos.</p>
+    </div>
 
     <div class="grid">
       <div class="card">
-        <div>
-          <div class="icon">🦷</div>
-          <h3>Clínicas y Consultorios</h3>
-          <p>Tratamientos, opiniones de pacientes, horarios y agendador rápido de citas.</p>
+        <div class="thumb"><img src="./assets/dental-hero.webp" alt="Clínica Dental" /></div>
+        <div class="body">
+          <div>
+            <span class="tag">Salud & Consultorios</span>
+            <h3>Clínica Dental Boutique</h3>
+            <p>Agendador interactivo por turno, especialidades clínicas, preguntas frecuentes y Google Maps.</p>
+          </div>
+          <a class="btn" href="./dental.html">Abrir Demo en Vivo →</a>
         </div>
-        <a class="btn" href="./dental.html">Ver muestra en vivo →</a>
       </div>
 
       <div class="card">
-        <div>
-          <div class="icon">💈</div>
-          <h3>Barberías y Estéticas</h3>
-          <p>Menú de cortes y paquetes, estilos tendencia y apartado de turno en segundos.</p>
+        <div class="thumb"><img src="./assets/barber-hero.webp" alt="Barbería Luxury" /></div>
+        <div class="body">
+          <div>
+            <span class="tag">Barbería & Grooming</span>
+            <h3>Barbería Gentleman's Club</h3>
+            <p>Lookbook fotográfico de estilos, menú de precios estilo club y reserva de silla en 10 segundos.</p>
+          </div>
+          <a class="btn" href="./barberia.html">Abrir Demo en Vivo →</a>
         </div>
-        <a class="btn" href="./barberia.html">Ver muestra en vivo →</a>
       </div>
 
       <div class="card">
-        <div>
-          <div class="icon">🏍️</div>
-          <h3>Talleres de Motos</h3>
-          <p>Cotizador de fallas por modelo, servicios mecánicos y ubicación rápida en mapa.</p>
+        <div class="thumb"><img src="./assets/taller-moto.webp" alt="Taller de Motos" /></div>
+        <div class="body">
+          <div>
+            <span class="tag">Performance & Motos</span>
+            <h3>Taller Especializado de Motos</h3>
+            <p>Consola rápida de diagnóstico por falla y modelo, servicios técnicos y ruta directa al taller.</p>
+          </div>
+          <a class="btn" href="./taller.html?tipo=motos">Abrir Demo en Vivo →</a>
         </div>
-        <a class="btn" href="./taller.html?tipo=motos">Ver muestra en vivo →</a>
       </div>
 
       <div class="card">
-        <div>
-          <div class="icon">🚗</div>
-          <h3>Talleres Automotrices</h3>
-          <p>Afinación, frenos, diagnóstico, presupuesto por WhatsApp y contacto directo.</p>
+        <div class="thumb"><img src="./assets/taller-auto.webp" alt="Taller Automotriz" /></div>
+        <div class="body">
+          <div>
+            <span class="tag">Mecánica Automotriz</span>
+            <h3>Centro de Servicio Automotriz</h3>
+            <p>Cotizador de afinación, frenos y escaneo OBD2 con presupuesto directo al WhatsApp del taller.</p>
+          </div>
+          <a class="btn" href="./taller.html?tipo=autos">Abrir Demo en Vivo →</a>
         </div>
-        <a class="btn" href="./taller.html?tipo=autos">Ver muestra en vivo →</a>
       </div>
     </div>
   </div>
